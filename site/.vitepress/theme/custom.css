@@ -1,0 +1,364 @@
+/*
+ * Investigation Suite theme.
+ * Idea: the site reads like a traced case. Blue is the investigator's ink (links, navigation),
+ * amber is used ONLY for the traced path and for "you are here" — the trail you follow.
+ */
+
+:root {
+  --is-paper: #f4f6f9;
+  --is-ink: #18212f;
+  --is-muted: #5a6678;
+  --is-rule: #d9dfe8;
+  --is-blue: #1f4fd1;
+  --is-blue-soft: #e6edfc;
+  --is-amber: #c27c00;
+  --is-red: #b4322b;
+
+  --vp-font-family-base: 'IBM Plex Sans', system-ui, sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --is-font-display: 'Archivo Variable', 'IBM Plex Sans', sans-serif;
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: var(--is-paper);
+  --vp-c-bg-soft: var(--is-paper);
+  --vp-c-text-1: var(--is-ink);
+  --vp-c-text-2: var(--is-muted);
+  --vp-c-divider: var(--is-rule);
+  --vp-c-gutter: var(--is-rule);
+  --vp-c-brand-1: var(--is-blue);
+  --vp-c-brand-2: #1a43b3;
+  --vp-c-brand-3: var(--is-blue);
+  --vp-c-brand-soft: var(--is-blue-soft);
+  --vp-code-color: #23397a;
+  --vp-c-default-soft: #edf0f5;
+}
+
+.dark {
+  --is-paper: #0d1522;
+  --is-ink: #e4e9f0;
+  --is-muted: #9aa7ba;
+  --is-rule: #243247;
+  --is-blue: #86a8ff;
+  --is-blue-soft: rgba(134, 168, 255, 0.14);
+  --is-amber: #f2b33d;
+  --is-red: #ef7a72;
+
+  --vp-c-bg: #101a29;
+  --vp-c-bg-alt: var(--is-paper);
+  --vp-c-bg-soft: #16233a;
+  --vp-c-brand-2: #a9c1ff;
+  --vp-code-color: #c3d3ff;
+  --vp-c-default-soft: #1b2a41;
+}
+
+/* ---------- Type ---------- */
+body {
+  font-size: 16.5px;
+  font-feature-settings: 'kern', 'liga';
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPNavBarTitle .title,
+.case-hero__title {
+  font-family: var(--is-font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h1 {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  font-weight: 760;
+}
+
+.vp-doc h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-top: none;
+  margin-top: 3rem;
+  padding-top: 0;
+}
+
+.vp-doc h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.7;
+}
+
+.vp-doc p,
+.vp-doc ul,
+.vp-doc ol,
+.vp-doc blockquote {
+  max-width: 72ch;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 760;
+  font-size: 17px;
+}
+
+/* ---------- Tables: ledger-like, numbers line up ---------- */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+  border-top: none;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 10px 14px 10px 0;
+  vertical-align: top;
+}
+
+.vp-doc th {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  background: transparent;
+  border-bottom: 2px solid var(--vp-c-text-1);
+}
+
+.vp-doc td:first-child {
+  font-weight: 600;
+}
+
+/* ---------- Blockquote = a policy note on file ---------- */
+.vp-doc blockquote {
+  border-left: 3px solid var(--is-amber);
+  background: var(--vp-c-bg-alt);
+  padding: 12px 18px;
+  border-radius: 0 6px 6px 0;
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-1);
+  font-size: 0.95rem;
+}
+
+/* ---------- Sidebar: amber marks where you are on the trail ---------- */
+.VPSidebar {
+  background: var(--vp-c-bg-alt);
+}
+
+.VPSidebarItem.level-0 > .item > .text,
+.VPSidebarItem.level-0 > .item > h2.text {
+  font-family: var(--is-font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  background-color: var(--is-amber);
+  width: 3px;
+}
+
+.VPSidebarItem.is-active > .item .link > .text {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+/* ---------- Wide tables (roadmap, security checklist) get the full width: aside is off there ---------- */
+@media (min-width: 1280px) {
+  .VPDoc:not(.has-aside) .content-container {
+    max-width: 1000px;
+  }
+  .VPDoc:not(.has-aside) .container {
+    max-width: 1100px;
+  }
+}
+
+/* ---------- Diagrams sit on the page, not in a card ---------- */
+.vp-doc .mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+/* ---------- Focus is always visible ---------- */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--is-amber);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Home ---------- */
+.VPHome {
+  padding-bottom: 64px !important;
+}
+
+.VPHome .vp-doc {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.case-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  margin-bottom: 40px;
+}
+
+.case-hero__title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 0.98;
+  font-weight: 800;
+  font-stretch: 118%;
+  margin: 0 0 20px;
+  color: var(--vp-c-text-1);
+}
+
+.case-hero__lede {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+  max-width: 46ch;
+  margin: 0 0 28px;
+}
+
+.case-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.case-hero .case-hero__btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.case-hero__btn:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.case-hero .case-hero__btn--primary {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+.dark .case-hero .case-hero__btn--primary {
+  color: #0d1522;
+}
+
+.case-hero .case-hero__btn--primary:hover {
+  background: var(--vp-c-brand-2);
+}
+
+.case-hero__figure {
+  margin: 0;
+}
+
+.case-hero__figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.case-hero__figure figcaption {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  max-width: 60ch;
+  margin-top: 8px;
+}
+
+/* SVG: blue = what the chain did, amber = what we traced */
+.case-hero .peel line {
+  stroke: var(--vp-c-text-2);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+}
+
+.case-hero .peel circle {
+  fill: var(--vp-c-bg);
+  stroke: var(--vp-c-text-2);
+  stroke-width: 1.5;
+}
+
+.case-hero .trace {
+  fill: none;
+  stroke: var(--is-amber);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards;
+}
+
+.case-hero .hop circle {
+  fill: var(--vp-c-bg);
+  stroke: var(--vp-c-brand-1);
+  stroke-width: 2.5;
+}
+
+.case-hero .hop circle.source {
+  fill: var(--vp-c-brand-1);
+}
+
+.case-hero .exchange rect {
+  fill: var(--is-amber);
+}
+
+.case-hero text {
+  font-family: var(--vp-font-family-base);
+  fill: var(--vp-c-text-1);
+}
+
+.case-hero text.addr {
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+}
+
+.case-hero text.amt {
+  font-size: 13.5px;
+  fill: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-hero .trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .case-hero {
+    grid-template-columns: 4fr 6fr;
+    align-items: center;
+    gap: 48px;
+    padding: 72px 32px 64px;
+  }
+}

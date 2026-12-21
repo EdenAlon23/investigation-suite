@@ -14,6 +14,12 @@ export default withMermaid(
     lastUpdated: true,
     ignoreDeadLinks: [/^https?:\/\/localhost/, /^\.\.?\/(backend|frontend|analytics|infra)/],
     head: [['meta', { name: 'referrer', content: 'no-referrer' }]],
+    // Pages dominated by wide tables drop the right-hand outline so the table gets the room.
+    transformPageData(pageData) {
+      if (['docs/roadmap.md', 'docs/security-baseline.md'].includes(pageData.relativePath)) {
+        pageData.frontmatter.aside = false
+      }
+    },
     themeConfig: {
       nav: [
         { text: 'Architecture', link: '/docs/architecture' },
