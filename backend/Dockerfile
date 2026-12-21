@@ -23,6 +23,7 @@ RUN dotnet tool restore \
 
 FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled AS migrator
 COPY --from=migrator-build /bundle/efbundle /efbundle
+USER 1654
 ENTRYPOINT ["/efbundle"]
 
 # ---- API runtime ----
@@ -30,6 +31,8 @@ ENTRYPOINT ["/efbundle"]
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS runtime
 WORKDIR /app
 COPY --from=build /app .
+# Explicit non-root user (the chiseled image's built-in "app" user, UID 1654). Explicit beats implicit for scanners and reviewers.
+USER 1654
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "InvestigationSuite.Api.dll"]
