@@ -1,6 +1,6 @@
 # Law & domain notes (Israel)
 
-Working notes, not legal advice. Laws and thresholds change: before relying on a number in an interview, check the current text on Nevo / gov.il and say "as of <date>".
+Working notes, not legal advice. Laws and thresholds change: before relying on a number in an interview, check the current text on Nevo / gov.il and say "as of" plus the date.
 
 ## Statutes to know by name
 | Law | Hebrew | Why it matters |

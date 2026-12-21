@@ -45,3 +45,8 @@ dist/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# ---- Docs site ----
+site/.vitepress/cache/
+site/.vitepress/dist/
+site/content/
