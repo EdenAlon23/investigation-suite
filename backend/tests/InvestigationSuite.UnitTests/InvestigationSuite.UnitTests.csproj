@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test method names use underscores (Given_When_Then); CA1707 would reject them. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InvestigationSuite.Core\InvestigationSuite.Core.csproj" />
+    <ProjectReference Include="..\..\src\InvestigationSuite.Data\InvestigationSuite.Data.csproj" />
+    <ProjectReference Include="..\..\src\InvestigationSuite.Services\InvestigationSuite.Services.csproj" />
+    <ProjectReference Include="..\..\src\InvestigationSuite.Api\InvestigationSuite.Api.csproj" />
+  </ItemGroup>
+</Project>

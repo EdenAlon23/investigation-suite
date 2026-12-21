@@ -1,0 +1,26 @@
+# One formatting contract for every editor and language in the monorepo.
+# WHY: diffs show logic changes, not whitespace wars; `dotnet format`, Prettier and Ruff all read the same intent.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_size = 4
+max_line_length = 100
+
+# C# rules live in backend/.editorconfig (so the backend Docker build context carries them).
+
+[*.{json,yml,yaml,ts,tsx,js,jsx,css,html,md}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

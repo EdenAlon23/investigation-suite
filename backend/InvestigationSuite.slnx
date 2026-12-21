@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InvestigationSuite.Api/InvestigationSuite.Api.csproj" />
+    <Project Path="src/InvestigationSuite.Core/InvestigationSuite.Core.csproj" />
+    <Project Path="src/InvestigationSuite.Data/InvestigationSuite.Data.csproj" />
+    <Project Path="src/InvestigationSuite.Services/InvestigationSuite.Services.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InvestigationSuite.UnitTests/InvestigationSuite.UnitTests.csproj" />
+  </Folder>
+</Solution>

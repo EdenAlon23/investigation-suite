@@ -1,0 +1,90 @@
+# Local stack: postgres → migrator (one-shot) → api → analytics → frontend (nginx).
+# Run from repo root:  docker compose -f infra/docker-compose.yml --env-file infra/.env up --build
+#
+# Network design: only `frontend` (and postgres on 127.0.0.1 for your IDE) is published to the host.
+# api and analytics are reachable only on the internal `backend` network, same as in Azure.
+
+name: investigation-suite
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: investigation_suite
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in infra/.env}
+      MIGRATOR_PASSWORD: ${MIGRATOR_PASSWORD:?set in infra/.env}
+      APP_PASSWORD: ${APP_PASSWORD:?set in infra/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432" # loopback only: never expose the DB on your LAN
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d investigation_suite"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  migrator:
+    build:
+      context: ../backend
+      target: migrator
+    command:
+      - --connection
+      - Host=postgres;Database=investigation_suite;Username=suite_migrator;Password=${MIGRATOR_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks: [backend]
+
+  api:
+    build:
+      context: ../backend
+      target: runtime
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=postgres;Database=investigation_suite;Username=suite_app;Password=${APP_PASSWORD}
+      Analytics__BaseUrl: http://analytics:8000
+      Analytics__ServiceToken: ${ANALYTICS_SERVICE_TOKEN:?set in infra/.env}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?set in infra/.env}
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [backend]
+
+  analytics:
+    build:
+      context: ../analytics
+    environment:
+      ANALYTICS_ENVIRONMENT: development
+      ANALYTICS_SERVICE_TOKEN: ${ANALYTICS_SERVICE_TOKEN:?set in infra/.env}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [backend]
+
+  frontend:
+    build:
+      context: ../frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [api]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [backend]
+
+volumes:
+  pgdata:
+
+networks:
+  backend:

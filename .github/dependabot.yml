@@ -1,0 +1,36 @@
+# Dependency scanning half #2: Dependabot opens PRs for outdated/vulnerable deps, grouped to limit noise.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule: { interval: weekly }
+    groups:
+      efcore: { patterns: ["Microsoft.EntityFrameworkCore*", "Npgsql*", "EFCore.*"] }
+      aspnet: { patterns: ["Microsoft.AspNetCore*", "Microsoft.Extensions*"] }
+      test: { patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "coverlet*"] }
+    ignore:
+      # Stay on .NET 10 LTS: EF Core / ASP.NET 11 require .NET 11 (STS). Revisit at .NET 12 LTS.
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "EFCore.NamingConventions"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.AspNetCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /analytics
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups:
+      dev-tooling: { dependency-type: development }
+  - package-ecosystem: docker
+    directories: [/backend, /analytics, /frontend]
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

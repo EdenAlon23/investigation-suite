@@ -1,0 +1,16 @@
+# Extend the default rules; allowlist only synthetic test values and public identifiers.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic, test-only values"
+regexes = [
+  '''test-token-0123456789abcdef0123456789''',
+  '''ci-only-not-a-secret''',
+  # Azure built-in role definition ids (public, identical in every tenant)
+  '''4633458b-17de-408a-b874-0445c86b69e6''',
+  '''b86a8fe4-44ce-4948-aee5-eccb2c155cd7''',
+]
+paths = [
+  '''backend/src/InvestigationSuite\.Data/Migrations/.*''',
+]

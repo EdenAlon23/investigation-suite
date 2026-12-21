@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Services depend on Core contracts only. No reference to Data: business logic never touches the DbContext. -->
+  <ItemGroup>
+    <ProjectReference Include="..\InvestigationSuite.Core\InvestigationSuite.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Abstractions only (IServiceCollection), not the DI container or ASP.NET itself. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>

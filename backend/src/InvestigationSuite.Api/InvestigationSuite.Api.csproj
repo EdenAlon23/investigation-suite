@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- API is the composition root: the only project that knows every layer, so it can wire DI. -->
+  <PropertyGroup>
+    <UserSecretsId>investigation-suite-api</UserSecretsId>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InvestigationSuite.Core\InvestigationSuite.Core.csproj" />
+    <ProjectReference Include="..\InvestigationSuite.Data\InvestigationSuite.Data.csproj" />
+    <ProjectReference Include="..\InvestigationSuite.Services\InvestigationSuite.Services.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,45 @@
+# Inherits /.editorconfig. C#-specific rules kept here so `docker build backend/` sees them.
+
+[*.{cs,csx}]
+indent_size = 4
+# Namespaces and usings
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+# Braces always: avoids goto-fail style bugs
+csharp_prefer_braces = true:warning
+# var when the type is obvious
+csharp_style_var_when_type_is_apparent = true:suggestion
+# Naming: constants and static readonly PascalCase, other private fields _camelCase (rules are matched in order)
+dotnet_naming_rule.constants_pascal.severity = warning
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.private_static_readonly_pascal.severity = warning
+dotnet_naming_rule.private_static_readonly_pascal.symbols = private_static_readonly
+dotnet_naming_rule.private_static_readonly_pascal.style = pascal
+dotnet_naming_symbols.private_static_readonly.applicable_kinds = field
+dotnet_naming_symbols.private_static_readonly.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_readonly.required_modifiers = static, readonly
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields.required_modifiers =
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+dotnet_naming_style.pascal.capitalization = pascal_case
+# Security-relevant analyzers as errors
+dotnet_diagnostic.CA2100.severity = error   # SQL built from user input
+dotnet_diagnostic.CA5350.severity = error   # weak crypto (SHA1/3DES)
+dotnet_diagnostic.CA5351.severity = error   # broken crypto (MD5/DES)
+dotnet_diagnostic.CA5394.severity = error   # insecure randomness (System.Random for secrets)
+# ConfigureAwait is irrelevant in ASP.NET Core (no SynchronizationContext); keep it optional
+dotnet_diagnostic.CA2007.severity = none
+
+# EF Core migrations are generated: don't lint them
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

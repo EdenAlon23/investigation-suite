@@ -1,0 +1,64 @@
+/* Design tokens: one palette, one type scale. Mobile-first; larger screens add, never override. */
+:root {
+  --color-bg: #0f1419;
+  --color-surface: #1a2129;
+  --color-text: #e6edf3;
+  --color-muted: #8b98a5;
+  --color-accent: #3b82f6;
+  --color-ok: #22c55e;
+  --color-warn: #eab308;
+  --color-danger: #ef4444;
+  --radius: 8px;
+  --space: 1rem;
+  font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans Hebrew', sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+
+.page {
+  padding: var(--space);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.muted {
+  color: var(--color-muted);
+}
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.badge--healthy {
+  background: var(--color-ok);
+  color: #052e14;
+}
+.badge--degraded,
+.badge--checking {
+  background: var(--color-warn);
+  color: #2e2405;
+}
+.badge--unhealthy {
+  background: var(--color-danger);
+  color: #2e0505;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding: calc(var(--space) * 2);
+  }
+}
