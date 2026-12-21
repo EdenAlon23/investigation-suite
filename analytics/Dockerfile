@@ -14,8 +14,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/opt/venv/bin:$PATH"
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 COPY --from=build /opt/venv /opt/venv
 # pip is not needed at runtime, and it bundles its own copies of urllib3/msgpack/etc. that scanners (rightly) flag.
-RUN python -m pip uninstall -y pip \
- && rm -rf /opt/venv/lib/python3.13/site-packages/pip* /usr/local/lib/python3.13/ensurepip /usr/local/bin/pip*
+# Removed from BOTH the venv and the base interpreter (pip vendors old setuptools/urllib3/msgpack).
+RUN rm -rf /opt/venv/lib/python3.13/site-packages/pip* /opt/venv/bin/pip* \
+           /usr/local/lib/python3.13/site-packages/pip* /usr/local/bin/pip* \
+           /usr/local/lib/python3.13/ensurepip
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health/live')"
