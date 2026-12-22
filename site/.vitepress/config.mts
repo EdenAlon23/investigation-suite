@@ -22,6 +22,7 @@ export default withMermaid(
     },
     themeConfig: {
       nav: [
+        { text: 'My progress', link: '/progress' },
         { text: 'Architecture', link: '/docs/architecture' },
         { text: 'Roadmap', link: '/docs/roadmap' },
         { text: 'Interview notes', link: '/notes/interview-concepts' },
@@ -39,7 +40,10 @@ export default withMermaid(
         },
         {
           text: 'Plan',
-          items: [{ text: '12-week roadmap', link: '/docs/roadmap' }],
+          items: [
+            { text: 'My progress (Hebrew)', link: '/progress' },
+            { text: '12-week roadmap', link: '/docs/roadmap' },
+          ],
         },
         {
           text: 'Knowledge',
