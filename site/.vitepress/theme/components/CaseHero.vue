@@ -28,6 +28,7 @@ const exchange = { x: 548, y: 300 }
       <div class="case-hero__actions">
         <a class="case-hero__btn case-hero__btn--primary" :href="withBase('/docs/architecture')">Read the architecture</a>
         <a class="case-hero__btn" :href="withBase('/docs/roadmap')">See the 12-week plan</a>
+        <a class="case-hero__btn" :href="withBase('/progress')">Track my progress</a>
       </div>
     </div>
 

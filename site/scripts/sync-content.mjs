@@ -26,4 +26,6 @@ for (const dir of ['docs', 'notes', 'labs']) {
 }
 cpSync(join(contentDir, 'labs', 'README.md'), join(contentDir, 'labs', 'index.md'))
 rmSync(join(contentDir, 'labs', 'README.md'))
+// Pages that exist only on the site, such as the progress tracker.
+cpSync(join(siteDir, 'pages'), contentDir, { recursive: true })
 console.log('content synced')
