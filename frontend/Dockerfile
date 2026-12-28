@@ -8,7 +8,7 @@ RUN npm run build
 
 # Plain Alpine + distro nginx instead of a prebuilt nginx image: `apk upgrade` at build time picks up
 # security fixes the day Alpine ships them, instead of waiting for an upstream image rebuild.
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 RUN apk upgrade --no-cache && apk add --no-cache nginx
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/dist /srv/www
