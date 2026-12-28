@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Multi-stage: build deps in one stage, copy only the venv into a slim runtime. Smaller image = smaller attack surface.
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /app
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
@@ -8,7 +8,7 @@ COPY pyproject.toml ./
 COPY src ./src
 RUN pip install --no-cache-dir .
 
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/opt/venv/bin:$PATH"
 # Non-root user: a container escape or RCE does not start as root.
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
